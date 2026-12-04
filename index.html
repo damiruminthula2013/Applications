@@ -541,8 +541,8 @@
     }
 
     .admin-modal-box {
-      max-width: 920px;
-      max-height: 90vh;
+      max-width: 960px;
+      max-height: 92vh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
@@ -559,7 +559,7 @@
       align-items: center;
       border-bottom: 1px solid var(--card-border);
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .modal-header h2 {
@@ -594,7 +594,7 @@
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .admin-search-input {
@@ -620,6 +620,190 @@
       transform: translateY(-1px);
     }
 
+    .btn-secondary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* ==================== ADMIN CATEGORIZATION & SELECTION BAR ==================== */
+    .admin-filter-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border);
+      margin-bottom: 12px;
+    }
+
+    .select-all-label {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      user-select: none;
+    }
+
+    .custom-checkbox {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.06);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .custom-checkbox:hover {
+      border-color: var(--accent);
+      background: rgba(245, 185, 66, 0.15);
+    }
+
+    .custom-checkbox:checked {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .custom-checkbox:checked::after {
+      content: "✓";
+      color: #090a0d;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      color: #fff;
+    }
+
+    .filter-pill.active {
+      background: rgba(245, 185, 66, 0.18);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Bulk Action Bar (appears when 1 or more applicants are ticked) */
+    .bulk-action-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.16), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(245, 185, 66, 0.5);
+      margin-bottom: 12px;
+      animation: popIn 0.2s ease;
+    }
+
+    .bulk-action-bar.visible {
+      display: flex;
+    }
+
+    .bulk-count-text {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bulk-count-pill {
+      background: var(--accent);
+      color: #090a0d;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .bulk-buttons {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-small {
+      padding: 8px 14px;
+      border-radius: 9px;
+      border: none;
+      background: linear-gradient(135deg, #f5b942, #d99316);
+      color: #0b0b0d;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.28);
+    }
+
+    .btn-primary-small:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(245, 185, 66, 0.45);
+    }
+
+    .btn-ghost-small {
+      padding: 8px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e5e7eb;
+      font-weight: 600;
+      font-size: 0.83rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost-small:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
     .admin-scroll-area {
       overflow-y: auto;
       padding-right: 4px;
@@ -629,22 +813,181 @@
     .admin-result-card {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--card-border);
+      border-left: 4px solid transparent;
       border-radius: 12px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       margin-bottom: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .admin-result-card:hover {
-      background: rgba(245, 185, 66, 0.09);
-      border-color: var(--accent);
+      background: rgba(255, 255, 255, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .admin-result-card.selected-row {
+      box-shadow: 0 0 0 1px var(--accent), 0 8px 22px rgba(245, 185, 66, 0.14);
+    }
+
+    .admin-card-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .checkbox-hit-area {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      margin: -4px;
+      cursor: pointer;
+    }
+
+    .admin-name-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .category-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      border: 1px solid currentColor;
+    }
+
+    .admin-card-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ==================== COLOR CUSTOMIZER MODAL ==================== */
+    .color-modal-box {
+      max-width: 440px;
+      z-index: 1100;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 10px 0 16px;
+    }
+
+    .preset-swatch-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.04);
+      color: #e5e7eb;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .preset-swatch-btn:hover {
       transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .preset-swatch-btn.active {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+    }
+
+    .preset-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .custom-picker-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+    }
+
+    input[type="color"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 42px;
+      height: 36px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch-wrapper {
+      padding: 0;
+    }
+
+    input[type="color"]::-webkit-color-swatch {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+    }
+
+    .preview-card-box {
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid var(--card-border);
+      border-left-width: 4px;
+      margin: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .sql-helper-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.4);
+      font-size: 0.78rem;
+      color: #fecaca;
+      line-height: 1.45;
+    }
+
+    .sql-helper-banner code {
+      display: block;
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 6px;
+      background: rgba(0, 0, 0, 0.55);
+      color: #fde68a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      white-space: pre-wrap;
+      user-select: all;
     }
 
     /* ==================== PRINTABLE / PNG APPLICATION SHEET ==================== */
@@ -726,6 +1069,10 @@
       .grid-3,
       .sheet-grid {
         grid-template-columns: 1fr;
+      }
+
+      .preset-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
 
       .glass-card {
@@ -945,14 +1292,94 @@
           type="text"
           id="adminSearchInput"
           class="admin-search-input"
-          placeholder="Search by Name or Index / Adm. No..."
+          placeholder="Search by Name, Index / Adm. No, or Category..."
         />
         <button type="button" class="btn-secondary" id="viewAllBtn">View All Names & Index Nos</button>
+      </div>
+
+      <!-- Select All & Color Category Filter Bar -->
+      <div class="admin-filter-strip" id="adminFilterStrip">
+        <label class="select-all-label">
+          <input type="checkbox" id="selectAllCheckbox" class="custom-checkbox" />
+          <span>Select All Visible</span>
+        </label>
+        <div class="filter-pills" id="categoryFilterPills">
+          <!-- Dynamically populated filter pills -->
+        </div>
+      </div>
+
+      <!-- Bulk Categorize / Change Color Action Bar -->
+      <div class="bulk-action-bar" id="bulkActionBar">
+        <div class="bulk-count-text">
+          <span class="bulk-count-pill" id="selectedCountBadge">0</span>
+          <span>Selected</span>
+        </div>
+        <div class="bulk-buttons">
+          <button type="button" class="btn-primary-small" id="openCustomizeColorBtn">
+            🎨 Change / Customize Colour
+          </button>
+          <button type="button" class="btn-ghost-small" id="clearSelectedColorBtn">
+            Reset Colour
+          </button>
+          <button type="button" class="btn-ghost-small" id="deselectAllBtn">
+            Unselect All
+          </button>
+        </div>
       </div>
 
       <div class="admin-scroll-area" id="adminContentArea">
         <p class="hint">Search a name / index number above or click "View All Names & Index Nos".</p>
       </div>
+    </div>
+  </div>
+
+  <!-- Customize Color & Category Modal -->
+  <div id="customizeColorModal" class="modal-backdrop" style="z-index: 1200;">
+    <div class="modal-box color-modal-box">
+      <div class="modal-header">
+        <h2>Categorize & Customize Colour</h2>
+        <button type="button" class="close-btn" id="closeColorModal" title="Close">&times;</button>
+      </div>
+
+      <div class="field">
+        <label>1. Choose a Preset Colour</label>
+        <div class="preset-grid" id="presetColorGrid"></div>
+      </div>
+
+      <div class="field">
+        <label for="customColorPicker">2. Or Pick Any Custom Colour</label>
+        <div class="custom-picker-row">
+          <input type="color" id="customColorPicker" value="#10b981" />
+          <div style="flex: 1;">
+            <div style="font-size: 0.88rem; font-weight: 600;" id="selectedHexLabel">#10B981</div>
+            <div class="hint">Click the box on the left to pick any shade</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="categoryLabelInput">3. Category Name / Tag <span class="hint">(Optional)</span></label>
+        <input
+          type="text"
+          id="categoryLabelInput"
+          placeholder="e.g., Selected, Morning Duty, Shortlisted, VIP..."
+          maxlength="28"
+        />
+      </div>
+
+      <div class="preview-card-box" id="colorPreviewBox">
+        <div>
+          <div style="font-weight: 600; font-size: 0.92rem;">Live Card Preview</div>
+          <div class="hint" id="previewSubtext">Applies to 0 selected applicants</div>
+        </div>
+        <span class="category-pill" id="previewCategoryPill">Selected</span>
+      </div>
+
+      <button type="button" class="submit-btn" id="applyColorSaveBtn">
+        Save Colour to Database
+      </button>
+      <div class="status" id="colorModalStatus"></div>
+      <div id="sqlSchemaHintArea"></div>
     </div>
   </div>
 
@@ -963,6 +1390,18 @@
     const SUPABASE_KEY = "sb_publishable_rSzp3W6czXcN6pOUWHS--A_R-d4p_TB";
 
     const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    // Preset category colors for quick 1-click categorization
+    const COLOR_PRESETS = [
+      { name: "Emerald", hex: "#10b981", defaultLabel: "Selected" },
+      { name: "Sky Blue", hex: "#38bdf8", defaultLabel: "Shortlisted" },
+      { name: "Amber", hex: "#f59e0b", defaultLabel: "Pending Review" },
+      { name: "Rose Red", hex: "#f43f5e", defaultLabel: "Priority" },
+      { name: "Violet", hex: "#a855f7", defaultLabel: "Team Lead" },
+      { name: "Teal", hex: "#14b8a6", defaultLabel: "Morning Group" },
+      { name: "Orange", hex: "#f97316", defaultLabel: "Evening Group" },
+      { name: "Pink", hex: "#ec4899", defaultLabel: "Special" },
+    ];
 
     // 6-Second Loader Timer
     window.addEventListener("load", () => {
@@ -982,6 +1421,25 @@
     const applicantCount = document.getElementById("applicantCount");
 
     let allApplicationsCache = [];
+    // Admin selection & filter state
+    const selectedApplicantIds = new Set();
+    let activeColorFilter = "ALL"; // "ALL", "UNCOLORED", or hex color string
+    let isViewingDetailSheet = false;
+
+    // Helper: convert hex color (#rrggbb) to rgba(r, g, b, alpha)
+    function hexToRgba(hex, alpha = 0.14) {
+      if (!hex || typeof hex !== "string") return `rgba(255, 255, 255, 0.04)`;
+      let clean = hex.replace("#", "").trim();
+      if (clean.length === 3) {
+        clean = clean.split("").map((c) => c + c).join("");
+      }
+      if (clean.length !== 6) return `rgba(255, 255, 255, 0.04)`;
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
 
     async function loadApplications() {
       const { data, error } = await supabase
@@ -1036,6 +1494,11 @@
 
         applicantList.appendChild(card);
       });
+
+      // If Admin Portal is currently open on the list view, refresh it live too
+      if (adminPortalModal.classList.contains("active") && !isViewingDetailSheet) {
+        refreshAdminView();
+      }
     }
 
     form.addEventListener("submit", async (e) => {
@@ -1093,18 +1556,44 @@
       loadApplications();
     });
 
-    supabase
-      .channel("public:applications")
-      .on(
-        "postgres_changes",
-        { event: "INSERT", schema: "public", table: "applications" },
-        () => loadApplications()
-      )
-      .subscribe();
+    // Safely subscribe to Realtime updates, falling back to polling if WebSockets are blocked (e.g., sandboxed iframe)
+    function initLiveUpdates() {
+      let pollingStarted = false;
+      const startPolling = () => {
+        if (pollingStarted) return;
+        pollingStarted = true;
+        setInterval(() => {
+          loadApplications();
+        }, 15000);
+      };
 
+      try {
+        if (typeof WebSocket === "undefined") {
+          startPolling();
+          return;
+        }
+
+        supabase
+          .channel("public:applications")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "applications" },
+            () => loadApplications()
+          )
+          .subscribe((status) => {
+            if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+              startPolling();
+            }
+          });
+      } catch (_err) {
+        startPolling();
+      }
+    }
+
+    initLiveUpdates();
     loadApplications();
 
-    // ==================== ADMIN PORTAL LOGIC ====================
+    // ==================== ADMIN PORTAL & CATEGORIZATION LOGIC ====================
     const openAdminLogin = document.getElementById("openAdminLogin");
     const passwordModal = document.getElementById("passwordModal");
     const closePasswordModal = document.getElementById("closePasswordModal");
@@ -1117,6 +1606,31 @@
     const adminSearchInput = document.getElementById("adminSearchInput");
     const viewAllBtn = document.getElementById("viewAllBtn");
     const adminContentArea = document.getElementById("adminContentArea");
+    const adminFilterStrip = document.getElementById("adminFilterStrip");
+    const categoryFilterPills = document.getElementById("categoryFilterPills");
+    const selectAllCheckbox = document.getElementById("selectAllCheckbox");
+
+    const bulkActionBar = document.getElementById("bulkActionBar");
+    const selectedCountBadge = document.getElementById("selectedCountBadge");
+    const openCustomizeColorBtn = document.getElementById("openCustomizeColorBtn");
+    const clearSelectedColorBtn = document.getElementById("clearSelectedColorBtn");
+    const deselectAllBtn = document.getElementById("deselectAllBtn");
+
+    // Color Modal Elements
+    const customizeColorModal = document.getElementById("customizeColorModal");
+    const closeColorModal = document.getElementById("closeColorModal");
+    const presetColorGrid = document.getElementById("presetColorGrid");
+    const customColorPicker = document.getElementById("customColorPicker");
+    const selectedHexLabel = document.getElementById("selectedHexLabel");
+    const categoryLabelInput = document.getElementById("categoryLabelInput");
+    const colorPreviewBox = document.getElementById("colorPreviewBox");
+    const previewSubtext = document.getElementById("previewSubtext");
+    const previewCategoryPill = document.getElementById("previewCategoryPill");
+    const applyColorSaveBtn = document.getElementById("applyColorSaveBtn");
+    const colorModalStatus = document.getElementById("colorModalStatus");
+    const sqlSchemaHintArea = document.getElementById("sqlSchemaHintArea");
+
+    let chosenHexColor = "#10b981";
 
     openAdminLogin.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1140,13 +1654,127 @@
         passwordModal.classList.remove("active");
         adminPortalModal.classList.add("active");
         adminSearchInput.value = "";
+        activeColorFilter = "ALL";
+        selectedApplicantIds.clear();
+        isViewingDetailSheet = false;
         await loadApplications();
-        renderAdminList(allApplicationsCache);
+        refreshAdminView();
       } else {
         adminLoginError.textContent = "Incorrect password. Access denied.";
         adminLoginError.className = "status error";
       }
     });
+
+    // Returns currently filtered list based on search text + active color category pill
+    function getFilteredAdminList() {
+      const q = adminSearchInput.value.trim().toLowerCase();
+      return allApplicationsCache.filter((app) => {
+        const nameMatch = (app.full_name || "").toLowerCase().includes(q);
+        const admMatch = (app.adm_no || "").toLowerCase().includes(q);
+        const catMatch = (app.category_label || "").toLowerCase().includes(q);
+        const matchesQuery = !q || nameMatch || admMatch || catMatch;
+
+        if (!matchesQuery) return false;
+
+        if (activeColorFilter === "ALL") return true;
+        if (activeColorFilter === "UNCOLORED") return !app.tag_color;
+        return (app.tag_color || "").toLowerCase() === activeColorFilter.toLowerCase();
+      });
+    }
+
+    // Build dynamic filter pills for existing colors in database
+    function renderCategoryFilterPills() {
+      categoryFilterPills.innerHTML = "";
+
+      const uniqueCategories = new Map();
+      let uncoloredCount = 0;
+
+      allApplicationsCache.forEach((app) => {
+        if (app.tag_color) {
+          const key = app.tag_color.toLowerCase();
+          if (!uniqueCategories.has(key)) {
+            uniqueCategories.set(key, {
+              hex: app.tag_color,
+              label: app.category_label || app.tag_color.toUpperCase(),
+              count: 1,
+            });
+          } else {
+            const existing = uniqueCategories.get(key);
+            existing.count += 1;
+            if (!existing.label && app.category_label) {
+              existing.label = app.category_label;
+            }
+          }
+        } else {
+          uncoloredCount += 1;
+        }
+      });
+
+      // "All" pill
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `filter-pill ${activeColorFilter === "ALL" ? "active" : ""}`;
+      allBtn.textContent = `All (${allApplicationsCache.length})`;
+      allBtn.addEventListener("click", () => {
+        activeColorFilter = "ALL";
+        refreshAdminView();
+      });
+      categoryFilterPills.appendChild(allBtn);
+
+      // Colored category pills
+      uniqueCategories.forEach((info, key) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = `filter-pill ${activeColorFilter.toLowerCase() === key ? "active" : ""}`;
+        pill.innerHTML = `<span class="swatch-dot" style="background:${escapeHtml(info.hex)}"></span> ${escapeHtml(info.label)} (${info.count})`;
+        pill.addEventListener("click", () => {
+          activeColorFilter = info.hex;
+          refreshAdminView();
+        });
+        categoryFilterPills.appendChild(pill);
+      });
+
+      // "Uncategorized" pill if there are both colored and uncolored items
+      if (uniqueCategories.size > 0 && uncoloredCount > 0) {
+        const uncatBtn = document.createElement("button");
+        uncatBtn.type = "button";
+        uncatBtn.className = `filter-pill ${activeColorFilter === "UNCOLORED" ? "active" : ""}`;
+        uncatBtn.textContent = `Uncategorized (${uncoloredCount})`;
+        uncatBtn.addEventListener("click", () => {
+          activeColorFilter = "UNCOLORED";
+          refreshAdminView();
+        });
+        categoryFilterPills.appendChild(uncatBtn);
+      }
+    }
+
+    function updateBulkSelectionUI(visibleList) {
+      const count = selectedApplicantIds.size;
+      selectedCountBadge.textContent = count;
+
+      if (count > 0 && !isViewingDetailSheet) {
+        bulkActionBar.classList.add("visible");
+      } else {
+        bulkActionBar.classList.remove("visible");
+      }
+
+      // Sync "Select All Visible" checkbox state
+      if (visibleList && visibleList.length > 0) {
+        const allVisibleSelected = visibleList.every((item) => selectedApplicantIds.has(item.id));
+        selectAllCheckbox.checked = allVisibleSelected;
+      } else {
+        selectAllCheckbox.checked = false;
+      }
+    }
+
+    function refreshAdminView() {
+      isViewingDetailSheet = false;
+      adminFilterStrip.style.display = "flex";
+      renderCategoryFilterPills();
+      const filtered = getFilteredAdminList();
+      renderAdminList(filtered);
+      updateBulkSelectionUI(filtered);
+    }
 
     function renderAdminList(list) {
       adminContentArea.innerHTML = "";
@@ -1157,24 +1785,87 @@
       }
 
       list.forEach((app) => {
+        const isSelected = selectedApplicantIds.has(app.id);
         const row = document.createElement("div");
-        row.className = "admin-result-card";
+        row.className = `admin-result-card ${isSelected ? "selected-row" : ""}`;
+
+        // Apply saved database color styling if present
+        if (app.tag_color) {
+          row.style.background = hexToRgba(app.tag_color, 0.16);
+          row.style.borderColor = hexToRgba(app.tag_color, 0.5);
+          row.style.borderLeftColor = app.tag_color;
+        }
 
         const left = document.createElement("div");
-        const title = document.createElement("div");
+        left.className = "admin-card-left";
+
+        // Small box on the left of every name
+        const checkboxWrap = document.createElement("label");
+        checkboxWrap.className = "checkbox-hit-area";
+        checkboxWrap.title = "Select applicant to categorize / change colour";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.className = "custom-checkbox";
+        checkbox.checked = isSelected;
+
+        // Prevent opening application details when clicking the checkbox
+        checkboxWrap.addEventListener("click", (e) => {
+          e.stopPropagation();
+        });
+
+        checkbox.addEventListener("change", (e) => {
+          if (e.target.checked) {
+            selectedApplicantIds.add(app.id);
+            row.classList.add("selected-row");
+          } else {
+            selectedApplicantIds.delete(app.id);
+            row.classList.remove("selected-row");
+          }
+          updateBulkSelectionUI(list);
+        });
+
+        checkboxWrap.appendChild(checkbox);
+
+        const infoCol = document.createElement("div");
+        const nameRow = document.createElement("div");
+        nameRow.className = "admin-name-row";
+
+        const title = document.createElement("span");
         title.className = "applicant-name";
         title.textContent = app.full_name;
+        nameRow.appendChild(title);
+
+        if (app.tag_color) {
+          const catBadge = document.createElement("span");
+          catBadge.className = "category-pill";
+          catBadge.style.color = app.tag_color;
+          catBadge.style.background = hexToRgba(app.tag_color, 0.2);
+          catBadge.textContent = app.category_label || "Categorized";
+          nameRow.appendChild(catBadge);
+        }
 
         const sub = document.createElement("div");
         sub.className = "applicant-meta";
         sub.textContent = `Index / Adm. No: ${app.adm_no} • ${app.grade} (${app.class_name})`;
 
-        left.appendChild(title);
-        left.appendChild(sub);
+        infoCol.appendChild(nameRow);
+        infoCol.appendChild(sub);
 
-        const right = document.createElement("span");
-        right.className = "badge";
-        right.textContent = "View Application →";
+        left.appendChild(checkboxWrap);
+        left.appendChild(infoCol);
+
+        const right = document.createElement("div");
+        right.className = "admin-card-right";
+
+        const viewBadge = document.createElement("span");
+        viewBadge.className = "badge";
+        if (app.tag_color) {
+          viewBadge.style.background = hexToRgba(app.tag_color, 0.22);
+          viewBadge.style.color = "#fff";
+        }
+        viewBadge.textContent = "View Application →";
+        right.appendChild(viewBadge);
 
         row.appendChild(left);
         row.appendChild(right);
@@ -1184,7 +1875,200 @@
       });
     }
 
+    // Select / Deselect All Visible Checkbox
+    selectAllCheckbox.addEventListener("change", (e) => {
+      const visibleList = getFilteredAdminList();
+      if (e.target.checked) {
+        visibleList.forEach((app) => selectedApplicantIds.add(app.id));
+      } else {
+        visibleList.forEach((app) => selectedApplicantIds.delete(app.id));
+      }
+      renderAdminList(visibleList);
+      updateBulkSelectionUI(visibleList);
+    });
+
+    deselectAllBtn.addEventListener("click", () => {
+      selectedApplicantIds.clear();
+      refreshAdminView();
+    });
+
+    // ==================== CUSTOMIZE COLOR MODAL & SUPABASE SAVE ====================
+    function initColorPresets() {
+      presetColorGrid.innerHTML = "";
+      COLOR_PRESETS.forEach((preset) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "preset-swatch-btn";
+        btn.dataset.hex = preset.hex;
+        btn.innerHTML = `
+          <span class="preset-circle" style="background:${preset.hex}"></span>
+          <span>${preset.name}</span>
+        `;
+        btn.addEventListener("click", () => {
+          setChosenColor(preset.hex, preset.defaultLabel);
+        });
+        presetColorGrid.appendChild(btn);
+      });
+    }
+
+    function setChosenColor(hex, suggestedLabel = null) {
+      chosenHexColor = hex;
+      customColorPicker.value = hex;
+      selectedHexLabel.textContent = hex.toUpperCase();
+
+      if (suggestedLabel && !categoryLabelInput.dataset.userEdited) {
+        categoryLabelInput.value = suggestedLabel;
+      }
+
+      document.querySelectorAll(".preset-swatch-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.hex.toLowerCase() === hex.toLowerCase());
+      });
+
+      updateColorPreviewBox();
+    }
+
+    function updateColorPreviewBox() {
+      const count = selectedApplicantIds.size;
+      const labelText = categoryLabelInput.value.trim() || "Categorized";
+      colorPreviewBox.style.background = hexToRgba(chosenHexColor, 0.18);
+      colorPreviewBox.style.borderColor = hexToRgba(chosenHexColor, 0.55);
+      colorPreviewBox.style.borderLeftColor = chosenHexColor;
+      previewSubtext.textContent = `Applies to ${count} selected applicant${count === 1 ? "" : "s"}`;
+      previewCategoryPill.style.color = chosenHexColor;
+      previewCategoryPill.style.background = hexToRgba(chosenHexColor, 0.22);
+      previewCategoryPill.textContent = labelText;
+    }
+
+    initColorPresets();
+
+    customColorPicker.addEventListener("input", (e) => {
+      setChosenColor(e.target.value);
+    });
+
+    categoryLabelInput.addEventListener("input", () => {
+      categoryLabelInput.dataset.userEdited = categoryLabelInput.value.trim() ? "true" : "";
+      updateColorPreviewBox();
+    });
+
+    openCustomizeColorBtn.addEventListener("click", () => {
+      if (selectedApplicantIds.size === 0) return;
+      colorModalStatus.textContent = "";
+      colorModalStatus.className = "status";
+      sqlSchemaHintArea.innerHTML = "";
+      delete categoryLabelInput.dataset.userEdited;
+
+      // Pre-fill with first selected applicant's existing color if available
+      const firstId = Array.from(selectedApplicantIds)[0];
+      const firstApp = allApplicationsCache.find((a) => a.id === firstId);
+      if (firstApp && firstApp.tag_color) {
+        categoryLabelInput.value = firstApp.category_label || "";
+        if (firstApp.category_label) categoryLabelInput.dataset.userEdited = "true";
+        setChosenColor(firstApp.tag_color);
+      } else {
+        categoryLabelInput.value = "Selected";
+        setChosenColor("#10b981", "Selected");
+      }
+
+      customizeColorModal.classList.add("active");
+    });
+
+    closeColorModal.addEventListener("click", () => {
+      customizeColorModal.classList.remove("active");
+    });
+
+    function showSupabaseFixBanner() {
+      sqlSchemaHintArea.innerHTML = `
+        <div class="sql-helper-banner">
+          <strong>Supabase Database Permission Fix:</strong> Open your <b>Supabase Dashboard → SQL Editor</b>, paste and run this SQL once:
+          <code>ALTER TABLE public.applications ADD COLUMN IF NOT EXISTS tag_color text, ADD COLUMN IF NOT EXISTS category_label text;
+GRANT UPDATE (tag_color, category_label) ON TABLE public.applications TO anon, authenticated;
+CREATE POLICY "Allow public update on applications" ON public.applications FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);</code>
+        </div>
+      `;
+    }
+
+    // Save selected color & category label to Supabase database
+    applyColorSaveBtn.addEventListener("click", async () => {
+      const ids = Array.from(selectedApplicantIds);
+      if (ids.length === 0) return;
+
+      const labelVal = categoryLabelInput.value.trim() || null;
+
+      applyColorSaveBtn.disabled = true;
+      applyColorSaveBtn.textContent = "Saving to Database...";
+      colorModalStatus.textContent = "";
+      sqlSchemaHintArea.innerHTML = "";
+
+      const { error } = await supabase
+        .from("applications")
+        .update({
+          tag_color: chosenHexColor,
+          category_label: labelVal,
+        })
+        .in("id", ids);
+
+      applyColorSaveBtn.disabled = false;
+      applyColorSaveBtn.textContent = "Save Colour to Database";
+
+      if (error) {
+        colorModalStatus.textContent = `Database Error: ${error.message}`;
+        colorModalStatus.className = "status error";
+        showSupabaseFixBanner();
+        return;
+      }
+
+      // Update local cache immediately for instant UI responsiveness
+      allApplicationsCache.forEach((app) => {
+        if (selectedApplicantIds.has(app.id)) {
+          app.tag_color = chosenHexColor;
+          app.category_label = labelVal;
+        }
+      });
+
+      selectedApplicantIds.clear();
+      customizeColorModal.classList.remove("active");
+      refreshAdminView();
+    });
+
+    // Reset / Clear color in Supabase database for selected applicants
+    clearSelectedColorBtn.addEventListener("click", async () => {
+      const ids = Array.from(selectedApplicantIds);
+      if (ids.length === 0) return;
+
+      clearSelectedColorBtn.disabled = true;
+      clearSelectedColorBtn.textContent = "Resetting...";
+
+      const { error } = await supabase
+        .from("applications")
+        .update({
+          tag_color: null,
+          category_label: null,
+        })
+        .in("id", ids);
+
+      clearSelectedColorBtn.disabled = false;
+      clearSelectedColorBtn.textContent = "Reset Colour";
+
+      if (error) {
+        alert(`Database Error: ${error.message}\n\nPlease run the SQL permission fix in your Supabase SQL Editor.`);
+        return;
+      }
+
+      allApplicationsCache.forEach((app) => {
+        if (selectedApplicantIds.has(app.id)) {
+          app.tag_color = null;
+          app.category_label = null;
+        }
+      });
+      selectedApplicantIds.clear();
+      refreshAdminView();
+    });
+
+    // ==================== FULL APPLICATION COPY VIEW ====================
     function renderFullApplicationCopy(app) {
+      isViewingDetailSheet = true;
+      adminFilterStrip.style.display = "none";
+      bulkActionBar.classList.remove("visible");
       adminContentArea.innerHTML = "";
 
       const actions = document.createElement("div");
@@ -1195,12 +2079,7 @@
       backBtn.className = "btn-secondary";
       backBtn.textContent = "← Back to List";
       backBtn.addEventListener("click", () => {
-        const q = adminSearchInput.value.trim().toLowerCase();
-        if (!q) {
-          renderAdminList(allApplicationsCache);
-        } else {
-          filterAdminApplications(q);
-        }
+        refreshAdminView();
       });
 
       const downloadPngBtn = document.createElement("button");
@@ -1233,15 +2112,22 @@
 
       const sheet = document.createElement("div");
       sheet.id = "applicationSheetWrapper";
+      if (app.tag_color) {
+        sheet.style.borderColor = app.tag_color;
+      }
 
       const rolesText = Array.isArray(app.preferred_roles)
         ? app.preferred_roles.join(", ")
         : "";
 
+      const categoryHeaderBadge = app.tag_color
+        ? `<span class="category-pill" style="color:${escapeHtml(app.tag_color)}; background:${hexToRgba(app.tag_color, 0.2)}; margin-left:8px;">${escapeHtml(app.category_label || "Categorized")}</span>`
+        : "";
+
       sheet.innerHTML = `
-        <div class="sheet-header">
+        <div class="sheet-header" style="${app.tag_color ? `border-bottom-color:${escapeHtml(app.tag_color)}` : ""}">
           <div>
-            <h3>MEMBER APPLICATION COPY</h3>
+            <h3>MEMBER APPLICATION COPY ${categoryHeaderBadge}</h3>
             <span>Official Filled Record</span>
           </div>
           <span>Application Date: ${escapeHtml(app.application_date)}</span>
@@ -1301,24 +2187,15 @@
       adminContentArea.appendChild(sheet);
     }
 
-    function filterAdminApplications(query) {
-      const filtered = allApplicationsCache.filter((app) => {
-        const nameMatch = (app.full_name || "").toLowerCase().includes(query);
-        const admMatch = (app.adm_no || "").toLowerCase().includes(query);
-        return nameMatch || admMatch;
-      });
-      renderAdminList(filtered);
-    }
-
-    adminSearchInput.addEventListener("input", (e) => {
-      const q = e.target.value.trim().toLowerCase();
-      filterAdminApplications(q);
+    adminSearchInput.addEventListener("input", () => {
+      refreshAdminView();
     });
 
     viewAllBtn.addEventListener("click", async () => {
       adminSearchInput.value = "";
+      activeColorFilter = "ALL";
       await loadApplications();
-      renderAdminList(allApplicationsCache);
+      refreshAdminView();
     });
 
     function escapeHtml(str) {
